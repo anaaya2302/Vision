@@ -6,10 +6,12 @@ retinal ganglion cells and V1 simple cells. The pipeline maps raw images to
 a 27x compressed discrete edge representation while preserving perceptually 
 relevant structure.
 
-The core finding: with just 9 discrete edge symbols, images can be 
+Core finding: with just 9 discrete edge symbols, images can be 
 reconstructed such that subjects remain easily recognisable by a human 
 observer, suggesting the representation preserves the perceptually 
 discriminative structure of the original image.
+
+__AI use__ : Ai coding assistants were used to assist in writing boilerplate code like data loaders and for code restructuring and cleanup. All other code, in particular major functions are human written. 
 
 ## Pipeline
 ```
