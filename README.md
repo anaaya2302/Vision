@@ -11,7 +11,11 @@ reconstructed such that subjects remain easily recognisable by a human
 observer, suggesting the representation preserves the perceptually 
 discriminative structure of the original image.
 
+__Comprehensive review of methodology and results given in [manuscript](assets/Discretely%20edging%20towards%20biology%20final.pdf)__
+
 __AI use__ : Ai coding assistants were used to assist in writing boilerplate code like data loaders and for code restructuring and cleanup. All other code, in particular major functions are human written. 
+
+
 
 ## Pipeline
 ```
@@ -56,46 +60,28 @@ git clone https://github.com/anaaya2302/Vision.git
 cd Vision
 ```
 
-2. Create and activate a virtual environment with Python 3.12 
-   (using [uv](https://docs.astral.sh/uv/)):
+2. Create and activate a virtual environment (miniconda recommended for 
+   CUDA compatibility):
 ```bash
-uv venv --python 3.12
-source .venv/bin/activate
+conda create -n vision python=3.10
+conda activate vision
 ```
 
-3. Install dependencies. torch >= 2.7 built for CUDA 12.8 is required 
-   for newer GPUs (e.g. RTX 50-series); the extra index provides it:
+3. Install dependencies:
 ```bash
-uv pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
+pip install -r requirements.txt
 ```
-
-4. Install the project itself in editable mode. This is required: the 
-   frontends and experiments import from `src`, and fail with 
-   `ModuleNotFoundError: No module named 'src'` without it.
-```bash
-uv pip install -e .
-```
-
-Without a CUDA GPU, everything still runs on the CPU.
 
 ## Usage
 
-Run all commands from the repository root. Input images must be 
-`.jpg` or `.jpeg`; sample images are in `assets/images/`.
-
-Both frontends open a plot window and also save it to `outputs/` 
-(git-ignored), named after the input image.
-
-Visualise edge detection on an image (saved as 
-`outputs/<image>_edges.png`):
+Visualise edge detection on an image:
 ```bash
-python frontends/frontend_1.py assets/images/bird.jpeg
+python frontends/frontend_1.py path/to/image.jpg
 ```
 
-Visualise discrete edge map reconstruction (saved as 
-`outputs/<image>_reconstruction.png`):
+Visualise discrete edge map reconstruction:
 ```bash
-python frontends/frontend_2.py assets/images/bird.jpeg
+python frontends/frontend_2.py path/to/image.jpg
 ```
 
 Run parameter grid search:
@@ -113,8 +99,5 @@ sufficient structure for human recognition from reconstruction alone.
 
 ## Future Work
 
-- Gestalt-motivated edge continuity detection via vectorised compatibility 
-  matching
-- Use discrete edge tokens as input to a Vision Transformer for 
-  classification
-- Evaluate sample efficiency vs raw pixel baseline on ImageNet
+- Novel algorithm for segmentation and continuity
+- Addition of robotics for grounding and labelling in 3 dimensions
