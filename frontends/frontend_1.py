@@ -1,3 +1,4 @@
+import os
 from src.data import Preprocessor
 import sys
 import numpy as np
@@ -47,14 +48,15 @@ def properties(image, device="cpu"):
 
 
 
-def plot(image, edge_probs, edge_angles):
+def plot(image, edge_probs, edge_angles, name):
 
     """
-    Inputs: 
+    Inputs:
         -image: Numpy array of image to plot
         - edge_probs: Numpy array of edge probabilities for each pixel of image [shape 1, H, w, 1]
         - edge_angles: Numpy array of angle of edge at each pixel in rads [shape 1, H, w, 1]
-    
+        - name: Input image name, used for the saved file outputs/{name}_edges.png
+
     Output:
         - N/A [plots image beside it's edge probabilities and angles using HSV color code]
     """
@@ -97,6 +99,8 @@ def plot(image, edge_probs, edge_angles):
     plt.axis("off")
 
     plt.tight_layout()
+    os.makedirs("outputs", exist_ok=True)
+    plt.savefig(f"outputs/{name}_edges.png", dpi=150, bbox_inches='tight')
     plt.show()
 
 
@@ -114,7 +118,8 @@ def main():
 
     edge_probs, edge_angles = properties(image, device)
 
-    plot(image, edge_probs, edge_angles)
+    name = os.path.splitext(os.path.basename(sys.argv[1]))[0]
+    plot(image, edge_probs, edge_angles, name)
     
 
 # (1, H, W, 1)

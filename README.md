@@ -56,28 +56,46 @@ git clone https://github.com/anaaya2302/Vision.git
 cd Vision
 ```
 
-2. Create and activate a virtual environment (miniconda recommended for 
-   CUDA compatibility):
+2. Create and activate a virtual environment with Python 3.12 
+   (using [uv](https://docs.astral.sh/uv/)):
 ```bash
-conda create -n vision python=3.10
-conda activate vision
+uv venv --python 3.12
+source .venv/bin/activate
 ```
 
-3. Install dependencies:
+3. Install dependencies. torch >= 2.7 built for CUDA 12.8 is required 
+   for newer GPUs (e.g. RTX 50-series); the extra index provides it:
 ```bash
-pip install -r requirements.txt
+uv pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
 ```
+
+4. Install the project itself in editable mode. This is required: the 
+   frontends and experiments import from `src`, and fail with 
+   `ModuleNotFoundError: No module named 'src'` without it.
+```bash
+uv pip install -e .
+```
+
+Without a CUDA GPU, everything still runs on the CPU.
 
 ## Usage
 
-Visualise edge detection on an image:
+Run all commands from the repository root. Input images must be 
+`.jpg` or `.jpeg`; sample images are in `assets/images/`.
+
+Both frontends open a plot window and also save it to `outputs/` 
+(git-ignored), named after the input image.
+
+Visualise edge detection on an image (saved as 
+`outputs/<image>_edges.png`):
 ```bash
-python frontends/frontend_1.py path/to/image.jpg
+python frontends/frontend_1.py assets/images/bird.jpeg
 ```
 
-Visualise discrete edge map reconstruction:
+Visualise discrete edge map reconstruction (saved as 
+`outputs/<image>_reconstruction.png`):
 ```bash
-python frontends/frontend_2.py path/to/image.jpg
+python frontends/frontend_2.py assets/images/bird.jpeg
 ```
 
 Run parameter grid search:

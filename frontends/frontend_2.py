@@ -35,13 +35,14 @@ def reconstruct(best_match, edge_templates):
     reconstructed = reconstructed.transpose(0, 2, 1, 3).reshape(H*3, W*3)
     return reconstructed
 
-def plot(image, best_match_binary, edge_templates):
+def plot(image, best_match_binary, edge_templates, name):
     """
     Inputs:
         - image: Original numpy array H, W, 3
         - best_match_prob: Tensor of shape 1, 1, H, W (template indices from soft probs)
         - best_match_binary: Tensor of shape 1, 1, H, W (template indices from binary map)
         - edge_templates: Tensor of shape 9, 1, 3, 3
+        - name: Input image name, used for the saved file outputs/{name}_reconstruction.png
     """
 
     recon_binary = reconstruct(best_match_binary, edge_templates)
@@ -57,8 +58,8 @@ def plot(image, best_match_binary, edge_templates):
     axes[1].axis("off")
 
     plt.tight_layout()
-    os.makedirs("assets/visual reconstructions", exist_ok=True)
-    plt.savefig("assets/visual reconstructions/reconstruction.png", dpi=150, bbox_inches='tight')
+    os.makedirs("outputs", exist_ok=True)
+    plt.savefig(f"outputs/{name}_reconstruction.png", dpi=150, bbox_inches='tight')
     plt.show()
 
 
@@ -82,7 +83,8 @@ def main():
     best_binaries = binary_map(edge_binary, edge_templates)
     
 
-    plot(image.cpu().detach().numpy(), best_binaries, edge_templates)
+    name = os.path.splitext(os.path.basename(sys.argv[1]))[0]
+    plot(image.cpu().detach().numpy(), best_binaries, edge_templates, name)
 
     
 
